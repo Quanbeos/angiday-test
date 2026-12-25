@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANGIDAY · Hôm nay ăn gì?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/common/styles.css">
+  <script type="module" src="/player/app.mjs"></script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="/"><span>🦊</span>ANGIDAY</a>
+  <div class="actions">
+    <button class="quiet" id="help">Cách chơi</button>
+    <button class="primary" id="join">Vào phòng</button>
+  </div>
+</div></header>
+<main>
+  <div id="message" role="alert"></div>
+  <section id="home">
+    <div class="intro">
+      <h1>Hôm nay <em>ăn gì?</em></h1>
+      <div class="filters">
+        <label>Mình muốn
+          <select id="kind"><option value="all">Ăn &amp; uống</option><option value="food">Món ăn</option><option value="drink">Đồ uống</option></select>
+        </label>
+        <label>Ngân sách mỗi người
+          <select id="budget"><option value="0">Tất cả mức giá</option><option value="20000">Đến 20.000 đ</option><option value="30000">Đến 30.000 đ</option><option value="50000">Đến 50.000 đ</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="layout">
+      <nav id="modes" aria-label="Chế độ chơi"></nav>
+      <section class="stage" id="play" aria-live="polite"></section>
+    </div>
+  </section>
+  <section id="room" hidden></section>
+  <footer>Giá và thực đơn minh họa. Hãy kiểm tra nguyên liệu trực tiếp với quán nếu cần kiêng món.</footer>
+</main>
+<dialog id="guide"><h2 id="guide-title"></h2><p id="instructions"></p><button id="close" class="primary">Đã hiểu</button></dialog>
+<dialog id="entry">
+  <form id="join-form" method="post">
+    <h2>Vào phòng</h2>
+    <label>Mã phòng<input name="code" pattern="[A-Fa-f0-9]{12}" required maxlength="12" placeholder="12 ký tự" autocomplete="off"></label>
+    <label>Biệt danh<input name="name" required maxlength="24" placeholder="Tên trong phòng" autocomplete="off"></label>
+    <p role="alert" id="join-error"></p>
+    <div class="actions"><button type="button" class="quiet" id="cancel">Hủy</button><button class="primary">Tham gia</button></div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light;
+  --ink: #351d17;
+  --paper: #fffaf1;
+  --line: #e9dac8;
+  --muted: #765948;
+  --orange: #b8370c;
+  --honey: #ff762e;
+  font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+header { border-bottom: 1px solid var(--line); background: #fffef9 }
+main, .bar { width: min(1040px, 92%); margin: auto }
+.bar, .intro, .actions, .filters, .create, .brand { display: flex; align-items: center; gap: 12px }
+.bar, .intro { justify-content: space-between }
+.bar { min-height: 80px }
+.brand { font-size: 24px; font-weight: 950; letter-spacing: -1px; color: var(--orange); text-decoration: none; gap: 7px }
+.brand span { font-size: 34px }
+.intro { margin: 46px 0 26px; align-items: end }
+h1, h2, h3 { font-family: Nunito, "Segoe UI", sans-serif; line-height: 1.12; font-weight: 850; text-wrap: balance }
+h1 { font-size: clamp(32px,4.2vw,52px); letter-spacing: -.045em }
+em { color: var(--orange); font-style: normal }
+h2 { font-size: clamp(25px,3.2vw,38px); letter-spacing: -.035em }
+p, small, footer { color: var(--muted); text-wrap: pretty }
+small, footer { font-size: 14px }
+footer { margin: 26px 0; text-align: center }
+label { display: grid; gap: 6px; color: var(--muted); font-weight: 650; font-size: 14px }
+button, input, select { color: var(--ink); font: inherit; font-size: 16px; min-height: 46px; max-width: 100%; border-radius: 15px }
+input, select, .quiet, .tile { background: white; border: 1px solid #d9c6af; padding: 10px 14px }
+button { cursor: pointer; border: none; background: transparent; font-weight: 720; padding: 11px 20px }
+button:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #086451; outline-offset: 3px }
+.primary { color: white; background: var(--orange); box-shadow: 0 3px 0 #872806 }
+.primary:hover:enabled { background: #9d300b }
+.quiet:hover:enabled, .check:hover { background: #fff3da }
+.text-btn { color: var(--orange); text-decoration: underline; text-underline-offset: 3px }
+.layout { display: grid; grid-template-columns: minmax(240px, 29%) 1fr; gap: 22px }
+#modes { display: grid; gap: 12px }
+.mode, .roster, dialog, .admin form {
+  background: white; border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 4px 0 #6f350508;
+}
+.mode { display: flex; align-items: center; gap: 14px; text-align: left; padding: 15px 18px; min-height: 80px }
+.mode:hover { border-color: var(--honey) }
+.mode[aria-pressed=true], .tile[aria-pressed=true] {
+  border-color: var(--orange); color: var(--orange); background: #ffecda; box-shadow: inset 0 0 0 1px var(--orange)
+}
+.icon { font-size: 29px }
+.stage {
+  min-width: 0; min-height: 450px; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: 18px; text-align: center; padding: 30px; border: 1px solid #f3d5ac;
+  background: radial-gradient(ellipse at 50% 30%, #fffbeb 10%, #ffebc9 65%, #ffdcac);
+  border-radius: 32px; box-shadow: 0 5px 0 #8a310008;
+}
+.hero-symbol, .food-symbol { font-size: 110px; line-height: 1.35; filter: drop-shadow(0 10px 8px #96351726) }
+.hero-symbol { transform: rotate(-8deg) }
+.stage .primary { font-size: 17px; padding: 14px 26px }
+.actions { justify-content: center; flex-wrap: wrap }
+.result { display: grid; gap: 16px; justify-items: center }
+.create { justify-content: center; flex-wrap: wrap }
+.create input { min-width: 0 }
+.claw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px }
+.tile { font-size: 35px; min-width: 72px }
+.roster, dialog, .admin form { padding: 26px }
+.roster { align-self: start; overflow-wrap: anywhere }
+.code { display: block; font: bold 22px/2.4 monospace; color: var(--orange); user-select: all }
+.person { display: grid; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 14px }
+.compact { min-height: 400px; overflow-wrap: anywhere }
+.clock { font-size: 30px; color: var(--orange); font-variant-numeric: tabular-nums }
+.pick-list { max-height: 300px; overflow-y: auto; display: grid; gap: 6px; width: 100%; padding: 7px }
+.check { display: flex; gap: 12px; border-radius: 12px; cursor: pointer; padding: 9px; background: white; text-align: left }
+.check input { min-height: 20px; width: 20px; accent-color: var(--orange) }
+details { max-width: 100% }
+summary { cursor: pointer; color: var(--orange); font-weight: bold; padding: 6px }
+#message:not(:empty), #join-error:not(:empty) { color: #991807; padding: 12px; background: #ffe5d7; border-radius: 12px; margin-top: 14px }
+dialog { color: var(--ink); width: min(440px,92%); margin: auto }
+dialog::backdrop { background: #351d1780 }
+dialog p:not(:empty) { margin: 20px 0 }
+dialog form, .admin form { display: grid; gap: 16px }
+.admin { max-width: 590px }
+.admin h1 { margin: 36px 0 }
+.admin form { margin-top: 20px }
+@media (max-width: 800px) {
+  .intro { align-items: start; flex-wrap: wrap; margin: 26px 0 18px }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 16px }
+  #modes { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px }
+  .mode { flex-direction: column; padding: 8px 3px; gap: 3px; font-size: 14px; line-height: 1.25; justify-content: center; text-align: center; border-radius: 15px }
+  .mode:first-child { grid-column: span 2; flex-direction: row; gap: 10px }
+  .mode:nth-child(2) { grid-row: 1; grid-column: 3 }
+  .stage { min-height: 336px; padding: 22px 12px; gap: 14px }
+  .hero-symbol, .food-symbol { font-size: 80px }
+  .filters { width: 100%; flex-wrap: wrap }
+  .filters label { flex: 1 1 128px; min-width: 0 }
+  .filters select { padding: 9px 6px; width: 100% }
+  .roster { padding: 18px }
+  .person { display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 8px; margin-top: 8px }
+}
+@media (max-width: 520px) {
+  .brand { font-size: 18px; gap: 3px }
+  .brand span { font-size: 24px }
+  .bar { gap: 5px; min-height: 68px; flex-wrap: wrap; padding: 8px 0 }
+  .bar .actions { gap: 6px }
+  .bar button { padding: 8px; font-size: 14px; min-height: 42px }
+  .compact .primary { padding: 12px }
+  .stage .actions { gap: 8px }
+  .create { width: 100% }
+  .create input { width: 100% }
+}

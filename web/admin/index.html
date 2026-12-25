@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANGIDAY · Quản trị cục bộ</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/common/styles.css">
+  <script type="module" src="/admin/app.mjs"></script>
+</head>
+<body>
+<header><div class="bar"><span class="brand">🦊 ANGIDAY</span>Quản trị cục bộ</div></header>
+<main class="admin">
+  <h1>Luật phòng chơi</h1>
+  <div id="message" role="alert"></div>
+  <form id="login" method="post">
+    <label>Mã dùng một lần trong cửa sổ khởi động
+      <input type="password" name="key" maxlength="43" required autocomplete="off">
+    </label>
+    <button class="primary">Mở quản trị</button>
+  </form>
+  <form id="editor" hidden>
+    <p id="version"></p>
+    <label>Số hiệp chính của Đại chiến<input type="number" name="rounds" required></label>
+    <label>Số giây mỗi hiệp<input type="number" name="seconds" required></label>
+    <label>Số người tối đa, trừ phòng cặp đôi<input type="number" name="maxPlayers" required></label>
+    <div class="actions">
+      <button class="primary">Áp dụng cho phòng mới</button>
+      <button id="undo" type="button" class="quiet">Hoàn tác</button>
+      <button id="logout" type="button" class="text-btn">Đăng xuất</button>
+    </div>
+  </form>
+  <footer>Thay đổi chỉ tồn tại đến khi tắt máy chủ. Mỗi lần khởi động chỉ cấp một mã. Phiên Admin hết hạn sau 15 phút.</footer>
+</main>
+</body>
+</html>

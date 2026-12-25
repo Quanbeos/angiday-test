@@ -1,0 +1,13 @@
+{
+  "name": "angiday",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.14" },
+  "scripts": {
+    "start": "node server/main.mjs",
+    "admin": "node server/main.mjs --admin",
+    "check": "node scripts/check-structure.mjs",
+    "test": "node scripts/check-structure.mjs && node --test"
+  }
+}
